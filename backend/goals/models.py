@@ -12,3 +12,16 @@ class Goal(models.Model):
 
     def __str__(self):
         return self.title
+    
+    
+class WaterLog(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='water_logs')
+    date = models.DateField(auto_now_add=True)
+    glasses = models.IntegerField(default=0)
+    goal = models.IntegerField(default=8)
+
+    class Meta:
+        unique_together = ('user', 'date')
+
+    def __str__(self):
+        return f"{self.user.username} - {self.date} - {self.glasses} glasses"

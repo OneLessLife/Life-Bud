@@ -17,3 +17,10 @@ class GoalSerializer(serializers.ModelSerializer):
         model = Goal
         fields = '__all__'
         read_only_fields = ('user', 'created_at')
+from .models import Goal, WaterLog
+
+class WaterLogSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WaterLog
+        fields = '__all__'
+        read_only_fields = ('user', 'date')

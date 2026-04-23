@@ -9,3 +9,11 @@ urlpatterns = [
     path('auth/register/', RegisterView.as_view(), name='register'),
     path('', include(router.urls)),
 ]
+
+from .views import RegisterView, GoalViewSet, WaterLogView
+
+urlpatterns = [
+    path('auth/register/', RegisterView.as_view(), name='register'),
+    path('water/', WaterLogView.as_view(), name='water'),
+    path('', include(router.urls)),
+]
