@@ -1,19 +1,27 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import RegisterView, GoalViewSet
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from .views import (
+    RegisterView, GoalViewSet,
+    WaterLogView, WeightLogListView,
+    UserProfileView, DashboardStatsView,
+)
 
 router = DefaultRouter()
 router.register(r'goals', GoalViewSet, basename='goal')
 
 urlpatterns = [
-    path('auth/register/', RegisterView.as_view(), name='register'),
-    path('', include(router.urls)),
-]
+    # Auth
+    path('auth/register/', RegisterView.as_view()),
+    path('auth/login/',    TokenObtainPairView.as_view()),
+    path('auth/refresh/',  TokenRefreshView.as_view()),
 
-from .views import RegisterView, GoalViewSet, WaterLogView
+    # Features
+    path('water/',   WaterLogView.as_view()),
+    path('weight/',  WeightLogListView.as_view()),
+    path('profile/', UserProfileView.as_view()),
+    path('stats/',   DashboardStatsView.as_view()),
 
-urlpatterns = [
-    path('auth/register/', RegisterView.as_view(), name='register'),
-    path('water/', WaterLogView.as_view(), name='water'),
+    # Goals CRUD
     path('', include(router.urls)),
 ]

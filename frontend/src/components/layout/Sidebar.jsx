@@ -1,16 +1,16 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { LayoutDashboard, Target, CheckSquare, BarChart2, User, LogOut, Droplets, Weight } from 'lucide-react'
-import useAuthStore from '../../stores/authStore'
-
+import { LayoutDashboard, Target, CheckSquare, BarChart2, User, LogOut, Droplets, Weight, Wallet } from 'lucide-react'
+import { useAuthStore } from '../../stores/authStore'
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Home' },
-  { to: '/goals', icon: Target, label: 'Goals' },
-  { to: '/tasks', icon: CheckSquare, label: 'Tasks' },
-  { to: '/stats', icon: BarChart2, label: 'Stats' },
-  { to: '/water', icon: Droplets, label: 'Water' },
-  { to: '/weight', icon: Weight, label: 'Weight' },
-  { to: '/profile', icon: User, label: 'Profile' },
+  { to: '/goals',     icon: Target,          label: 'Goals' },
+  { to: '/tasks',     icon: CheckSquare,     label: 'Tasks' },
+  { to: '/water',     icon: Droplets,        label: 'Water' },
+  { to: '/weight',    icon: Weight,          label: 'Weight' },
+  { to: '/finance',   icon: Wallet,          label: 'Finance' },
+  { to: '/stats',     icon: BarChart2,       label: 'Stats' },
+  { to: '/profile',   icon: User,            label: 'Profile' },
 ]
 
 export default function Sidebar() {

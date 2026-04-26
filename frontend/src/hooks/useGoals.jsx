@@ -1,36 +1,33 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '../api/axios'
 
-export function useGoals() {
-  return useQuery({
-    queryKey: ['goals'],
-    queryFn: async () => {
-      const res = await api.get('/goals/')
-      return res.data
-    },
+const fetch  = () => api.get('/goals/').then(r => r.data)
+const create = (data) => api.post('/goals/', data).then(r => r.data)
+const update = ({ id, ...data }) => api.patch(`/goals/${id}/`, data).then(r => r.data)
+const remove = (id) => api.delete(`/goals/${id}/`)
+
+export const useGoals = () => useQuery({ queryKey: ['goals'], queryFn: fetch })
+
+export const useCreateGoal = () => {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: create,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['goals'] }),
   })
 }
 
-export function useCreateGoal() {
+export const useUpdateGoal = () => {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (data) => api.post('/goals/', data),
-    onSuccess: () => qc.invalidateQueries(['goals']),
+    mutationFn: update,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['goals'] }),
   })
 }
 
-export function useDeleteGoal() {
+export const useDeleteGoal = () => {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (id) => api.delete(`/goals/${id}/`),
-    onSuccess: () => qc.invalidateQueries(['goals']),
-  })
-}
-
-export function useUpdateGoal() {
-  const qc = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, ...data }) => api.patch(`/goals/${id}/`, data),
-    onSuccess: () => qc.invalidateQueries(['goals']),
+    mutationFn: remove,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['goals'] }),
   })
 }
