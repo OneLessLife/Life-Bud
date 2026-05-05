@@ -11,4 +11,5 @@ export function useMediaQuery(query) {
   }, [query])
 
   return matches
+  
 }

@@ -8,7 +8,7 @@ import App from './App.jsx'
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
 })
-
+//root create
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
